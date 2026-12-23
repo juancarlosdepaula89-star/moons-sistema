@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moon's Store · Sistema</title>
+<meta name="theme-color" content="#061a45">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Moon's Store">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://lh3.googleusercontent.com">
+<style>
+html,body{margin:0;height:100%;background:#030a1c;overflow:hidden}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#030a1c}
+#spl{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 40%,#0b4fd1 0,#08307e 30%,#061a45 62%,#030a1c 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;transition:opacity .5s}#spl img{width:120px;height:120px;border-radius:28px;filter:drop-shadow(0 10px 30px rgba(30,160,255,.65));animation:splp 1.8s ease-in-out infinite}#spl b{font-family:Georgia,serif;font-size:26px;margin-top:14px}#spl small{letter-spacing:4px;font-size:10px;color:#7fd3ff;font-weight:700}#spl i{display:block;width:130px;height:3px;border-radius:3px;margin-top:22px;background:linear-gradient(90deg,transparent,#3ab7ff,transparent);background-size:200% 100%;animation:spll 1.2s linear infinite}@keyframes splp{50%{transform:scale(1.05)}}@keyframes spll{to{background-position:-200% 0}}#spl.out{opacity:0;pointer-events:none}#spl p{position:absolute;bottom:30px;margin:0;font:12px system-ui,sans-serif;color:#9fb6dd;text-align:center;padding:0 20px}
+</style>
+</head>
+<body>
+<div id="spl"><img src="https://lh3.googleusercontent.com/d/1zMOO5FY4m-JpqBONXGR6BaoCzjZ8p4ic=s256" alt=""><b>Moon&#39;s Store</b><small>SISTEMA DE GESTIÓN</small><i></i><p id="msg"></p></div>
+<iframe id="app" title="SISTEMA DE GESTIÓN" allow="clipboard-read; clipboard-write; fullscreen; camera; geolocation" src="https://script.google.com/macros/s/AKfycbyfpBSHvoDoy1Sf_tutNDzCzI78mQ1Vo-ixWRFUbLguP6TnR5c5RNVdPTNwVKZdYfGd/exec?p=sistema"></iframe>
+<script>
+var APP='sis',K='moons_ses_'+APP,spl=document.getElementById('spl');
+function off(fast){if(!spl||spl.getAttribute('data-o'))return;spl.setAttribute('data-o','1');if(fast){spl.style.display='none';return}spl.className='out';setTimeout(function(){spl.style.display='none'},600)}
+window.addEventListener('message',function(e){
+  var h='';try{h=new URL(e.origin).hostname}catch(x){}
+  if(!/\.googleusercontent\.com$/.test(h)&&h!=='script.google.com')return;
+  var d=e.data;if(!d||typeof d!=='object')return;
+  if(d.moonsReady){off(true);return}
+  if(d.moonsSes&&d.app===APP){
+    if(d.moonsSes==='get'){var v=null;try{v=JSON.parse(localStorage.getItem(K)||'null')}catch(x){}if(e.source)e.source.postMessage({moonsSesR:APP,v:v},e.origin)}
+    else if(d.moonsSes==='set'){try{localStorage.setItem(K,JSON.stringify(d.v||null))}catch(x){}}
+    else if(d.moonsSes==='del'){try{localStorage.removeItem(K)}catch(x){}}
+  }
+});
+document.getElementById('app').addEventListener('load',function(){setTimeout(function(){off(false)},1200)});
+setTimeout(function(){if(!spl.getAttribute('data-o'))document.getElementById('msg').textContent='Cargando… si tarda mucho, revisa tu conexión a internet.'},8000);
+if(!navigator.onLine)document.getElementById('msg').textContent='Sin conexión a internet. Conéctate y vuelve a abrir la app.';
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
